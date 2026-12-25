@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dinheiro juntado do casal</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFEFF4;--bg2:#ECE7FF;--card:#FFFFFF;--ink:#3A1D45;--mute:#7A5C80;--line:#F0DDF0;--d:#5566F2;--j:#F0457D;--gold:#E8930C;--track:#F6EAF8;
+font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0F2E;--bg2:#2A1646;--card:#2A1A45;--ink:#F8ECFF;--mute:#BFA4CC;--line:#42285F;--d:#93A2FF;--j:#FF8FB3;--gold:#FFC15A;--track:#3A2760;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A0F2E;--bg2:#2A1646;--card:#2A1A45;--ink:#F8ECFF;--mute:#BFA4CC;--line:#42285F;--d:#93A2FF;--j:#FF8FB3;--gold:#FFC15A;--track:#3A2760;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--ink);min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h1,.sub{text-align:center}
+.sub{color:var(--mute);margin:8px 0 22px;font-size:15px}
+section{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 10px 28px -14px rgba(150,60,170,.35)}
+h2{font-size:17px;margin:0 0 12px;font-weight:600}
+.lead{font-size:15px;margin:0 0 16px}
+.row{margin-bottom:16px}.row:last-child{margin-bottom:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.name{font-weight:600;font-size:16px}
+.pts{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.pts small{font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0;margin-left:3px}
+.track{height:12px;border-radius:8px;background:var(--track);margin:9px 0 6px;overflow:hidden}
+.fill{height:100%;border-radius:8px;width:0;transition:width .5s ease}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;gap:8px}
+.streak{color:var(--gold);font-weight:600}
+.stepper{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stepper b{font-size:16px;font-weight:600;text-align:center}
+.stepper span{display:block;font-size:13px;color:var(--mute);font-weight:400}
+button{font:inherit;cursor:pointer}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:5px}
+input{width:100%;font:inherit;font-size:20px;font-weight:600;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.f-d input{border-color:var(--d)}.f-j input{border-color:var(--j)}
+.quick{margin-top:6px;border:0;background:var(--track);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px}
+.save{width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:linear-gradient(90deg,var(--d),var(--j));color:#fff;font-size:17px;font-weight:600;box-shadow:0 8px 18px -8px var(--j)}
+.copy{width:100%;margin-top:8px;padding:13px;border:1.5px solid var(--ink);border-radius:14px;background:transparent;color:var(--ink);font-size:16px;font-weight:600}
+.paste{display:none;width:100%;margin-top:10px;font:inherit;font-size:14px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);min-height:120px}
+.msg{min-height:20px;margin:10px 0 0;font-size:14px;color:var(--mute);text-align:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{padding:14px;border-radius:18px;background:var(--track)}
+.stat span{display:block;font-size:13px;color:var(--mute)}
+.stat b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.stat.wide{grid-column:1/-1}
+.goalbar{height:14px;border-radius:8px;background:var(--track);overflow:hidden}
+.goalbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--d),var(--j));transition:width .5s ease}
+.list{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.list li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);gap:8px}
+.list li span:last-child{color:var(--mute);text-align:right}
+.vrow{display:flex;gap:8px}
+.vrow input{flex:1;min-width:0}
+.vrow button{border:0;border-radius:12px;padding:0 16px;background:var(--gold);color:#1a1200;font-weight:600;font-size:15px}
+.empty{color:var(--mute);font-size:14px;margin:10px 0 0}
+.rm{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;padding:0 4px}
+.notice{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.fill,.goalbar i{transition:none}}
+#app{display:none}
+#gate{text-align:center}
+#gate .save{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>💜 Dinheiro juntado do casal</h1>
+  <p class="sub">Daniel 💜 Júlia · 2027 · 52 domingos</p>
+
+  <section id="gate">
+    <p class="lead">Entre com a sua conta Google para ver o placar.</p>
+    <button class="save" id="login">Entrar com Google</button>
+    <p class="msg" id="gmsg"></p>
+  </section>
+
+  <div id="app">
+  <section aria-live="polite">
+    <p class="lead" id="lead">Carregando o placar…</p>
+    <div class="row">
+      <div class="top"><span class="name" style="color:var(--d)">Daniel</span><span class="pts" id="pd">0<small>pts</small></span></div>
+      <div class="track"><div class="fill" id="bd" style="background:var(--d)"></div></div>
+      <div class="meta"><span id="td">R$ 0</span><span class="streak" id="sd"></span></div>
+    </div>
+    <div class="row">
+      <div class="top"><span class="name" style="color:var(--j)">Júlia</span><span class="pts" id="pj">0<small>pts</small></span></div>
+      <div class="track"><div class="fill" id="bj" style="background:var(--j)"></div></div>
+      <div class="meta"><span id="tj">R$ 0</span><span class="streak" id="sj"></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📝 Registrar o domingo</h2>
+    <div class="stepper">
+      <button class="nav" id="prev" aria-label="Domingo anterior">‹</button>
+      <b id="wlabel"></b>
+      <button class="nav" id="next" aria-label="Próximo domingo">›</button>
+    </div>
+    <div class="fields">
+      <div class="f-d"><label for="id">Daniel guardou (meta R$ 150)</label><input id="id" type="text" inputmode="decimal" placeholder="0"><button class="quick" data-q="d">Bati a meta</button></div>
+      <div class="f-j"><label for="ij">Júlia guardou (meta R$ 200)</label><input id="ij" type="text" inputmode="decimal" placeholder="0"><button class="quick" data-q="j">Bati a meta</button></div>
+    </div>
+    <button class="save" id="save">Salvar domingo</button>
+    <button class="copy" id="copy">Copiar resumo para o grupo</button>
+    <textarea class="paste" id="paste" readonly aria-label="Resumo para copiar"></textarea>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section>
+    <h2>🎯 Rumo aos R$ 18.200</h2>
+    <div class="goalbar"><i id="gb"></i></div>
+    <p class="meta" style="margin:8px 0 14px"><span id="gtxt"></span><span id="gleft"></span></p>
+    <div class="stats">
+      <div class="stat"><span>Cofre da competição</span><b id="sc">R$ 0</b></div>
+      <div class="stat"><span>Cofre do casal</span><b id="sv">R$ 0</b></div>
+      <div class="stat wide"><span>Total geral dos dois cofres</span><b id="st">R$ 0</b></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🐷 Cofre do casal</h2>
+    <p class="pts" id="vtot" style="margin:0 0 6px">R$ 0</p>
+    <p class="lead" style="color:var(--mute);margin-bottom:12px">Total guardado à parte dos domingos. Não dá pontos.</p>
+    <div class="vrow"><input id="iv" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor guardado à parte dos domingos"><button id="addv">Guardar</button></div>
+    <ul class="list" id="vlist"></ul>
+    <p class="empty" id="vempty">Nenhum valor guardado ainda.</p>
+  </section>
+
+  <section>
+    <h2>📅 Domingos registrados</h2>
+    <ul class="list" id="hlist"></ul>
+    <p class="empty" id="hempty">Quando vocês salvarem o primeiro domingo, ele aparece aqui.</p>
+  </section>
+  <button class="copy" id="logout">Sair</button>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// COLE AQUI a configuração do seu projeto Firebase
+var firebaseConfig={
+  apiKey:"AIzaSyDSE5dmdj4J6B05Zfzje5yIHCH7daCkRJY",
+  authDomain:"dinheiro-casa.firebaseapp.com",
+  projectId:"dinheiro-casa",
+  appId:"1:365521099209:web:d4a48297ba389eb455f018"
+};
+</script>
+<script>
+(function(){
+var GOAL={d:150,j:200}, N=52, TARGET=18200, START=new Date(2027,0,3);
+var weeks={}, vault=[], db=null, dirty=false, cur=currentWeek();
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return 'R$ '+Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2})};
+var num=function(s){var v=parseFloat(String(s).replace(',','.'));return isNaN(v)||v<0?null:v};
+
+function currentWeek(){var d=Math.floor((new Date()-START)/864e5/7)+1;return Math.min(N,Math.max(1,d))}
+function wdate(n){return new Date(START.getTime()+(n-1)*7*864e5)}
+function wtxt(n){return wdate(n).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}
+
+function compute(){
+  var r={d:{tot:0,pts:0,streak:0},j:{tot:0,pts:0,streak:0}}, last=0, k;
+  for(k in weeks){last=Math.max(last,+k)}
+  ['d','j'].forEach(function(p){
+    var s=0;
+    for(var i=1;i<=last;i++){
+      var w=weeks[i], has=w&&w[p]!=null, a=has?w[p]:0;
+      if(i===last&&!has)continue;
+      r[p].tot+=a;
+      if(a>=GOAL[p]){s++;r[p].pts+=10+Math.floor((a-GOAL[p])/10);if(s===4)r[p].pts+=5;if(s===12)r[p].pts+=20}else{s=0}
+    }
+    r[p].streak=s;
+  });
+  return r;
+}
+
+function render(){
+  var r=compute(), vt=vault.reduce(function(a,x){return a+x.v},0), ct=r.d.tot+r.j.tot;
+  $('pd').firstChild.nodeValue=r.d.pts; $('pj').firstChild.nodeValue=r.j.pts;
+  $('bd').style.width=Math.min(100,r.d.tot/(GOAL.d*N)*100)+'%';
+  $('bj').style.width=Math.min(100,r.j.tot/(GOAL.j*N)*100)+'%';
+  $('td').textContent=fmt(r.d.tot)+' de '+fmt(GOAL.d*N);
+  $('tj').textContent=fmt(r.j.tot)+' de '+fmt(GOAL.j*N);
+  $('sd').textContent=r.d.streak?r.d.streak+' seguidos':'';
+  $('sj').textContent=r.j.streak?r.j.streak+' seguidos':'';
+  var diff=r.d.pts-r.j.pts, lead;
+  if(!Object.keys(weeks).length)lead='O placar começa no primeiro domingo registrado.';
+  else if(diff===0)lead='Empate no placar. Quem guardar mais no próximo domingo desempata.';
+  else lead=(diff>0?'Daniel':'Júlia')+' está '+Math.abs(diff)+(Math.abs(diff)===1?' ponto':' pontos')+' na frente.';
+  $('lead').textContent=lead;
+  $('gb').style.width=Math.min(100,ct/TARGET*100)+'%';
+  $('gtxt').textContent=fmt(ct)+' guardados';
+  $('gleft').textContent=ct>=TARGET?'Meta batida!':'faltam '+fmt(TARGET-ct);
+  $('sc').textContent=fmt(ct); $('sv').textContent=fmt(vt); $('vtot').textContent=fmt(vt); $('st').textContent=fmt(ct+vt);
+  $('wlabel').innerHTML='';
+  var b=document.createElement('b'); b.textContent='Domingo, '+wtxt(cur);
+  var sp=document.createElement('span'); sp.textContent='semana '+cur+' de '+N;
+  $('wlabel').appendChild(b.firstChild); $('wlabel').appendChild(sp);
+  var w=weeks[cur]||{};
+  if(!dirty){$('id').value=w.d!=null?w.d:'';$('ij').value=w.j!=null?w.j:''}
+  renderLists();
+}
+
+function renderLists(){
+  var vl=$('vlist'); vl.innerHTML='';
+  vault.slice().sort(function(a,b){return b.t-a.t}).slice(0,8).forEach(function(x){
+    var li=document.createElement('li'), a=document.createElement('span'), c=document.createElement('span');
+    a.textContent=fmt(x.v); c.textContent=new Date(x.t).toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+    var rm=document.createElement('button'); rm.className='rm'; rm.textContent='Remover'; rm.onclick=function(){removeV(x,rm)};
+    li.appendChild(a); li.appendChild(c); li.appendChild(rm); vl.appendChild(li);
+  });
+  $('vempty').style.display=vault.length?'none':'block';
+  var hl=$('hlist'); hl.innerHTML=''; var ks=Object.keys(weeks).map(Number).sort(function(a,b){return b-a});
+  ks.forEach(function(n){
+    var w=weeks[n], li=document.createElement('li'), a=document.createElement('span'), c=document.createElement('span');
+    a.textContent=wdate(n).toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+    c.textContent='Daniel '+(w.d!=null?fmt(w.d):'—')+' · Júlia '+(w.j!=null?fmt(w.j):'—');
+    var rm=document.createElement('button'); rm.className='rm'; rm.textContent='Remover'; rm.onclick=function(){removeW(n,rm)};
+    li.appendChild(a); li.appendChild(c); li.appendChild(rm); hl.appendChild(li);
+  });
+  $('hempty').style.display=ks.length?'none':'block';
+}
+
+function say(t){$('msg').textContent=t}
+async function removeW(n,btn){
+  if(btn.getAttribute('data-ok')!=='1'){btn.setAttribute('data-ok','1');btn.textContent='Toque de novo';setTimeout(function(){btn.setAttribute('data-ok','0');btn.textContent='Remover'},3000);return}
+  try{
+    dirty=false;
+    await db.collection('weeks').doc('w'+n+'_d').delete();
+    await db.collection('weeks').doc('w'+n+'_j').delete();
+    say('Domingo apagado.');
+  }catch(e){say('Não foi possível remover.')}
+}
+
+async function saveWeek(){
+  var d=num($('id').value), j=num($('ij').value);
+  if(d===null&&j===null){say('Digite o valor de pelo menos um de vocês.');return}
+  try{
+    if(d!==null)await db.collection('weeks').doc('w'+cur+'_d').set({n:cur,p:'d',a:d});
+    if(j!==null)await db.collection('weeks').doc('w'+cur+'_j').set({n:cur,p:'j',a:j});
+    dirty=false;render();
+    say('Domingo salvo! 🎉');
+  }catch(e){say('Não foi possível salvar. Confira a internet e tente de novo.')}
+}
+
+async function addVault(){
+  var v=num($('iv').value);
+  if(!v){say('Digite quanto você guardou do salário.');return}
+  try{
+    var item={v:v,t:Date.now()};
+    await db.collection('vault').add(item);
+    $('iv').value=''; say('Guardado no cofre do casal! 🐷');
+  }catch(e){say('Não foi possível salvar. Confira a internet e tente de novo.')}
+}
+
+async function removeV(x,btn){
+  if(btn.getAttribute('data-ok')!=='1'){btn.setAttribute('data-ok','1');btn.textContent='Toque de novo';setTimeout(function(){btn.setAttribute('data-ok','0');btn.textContent='Remover'},3000);return}
+  try{
+    await db.collection('vault').doc(x.id).delete();
+  }catch(e){say('Não foi possível remover.')}
+}
+$('id').oninput=$('ij').oninput=function(){dirty=true};
+$('prev').onclick=function(){cur=Math.max(1,cur-1);dirty=false;say('');render()};
+$('next').onclick=function(){cur=Math.min(N,cur+1);dirty=false;say('');render()};
+function summary(){
+  var r=compute(), w=weeks[cur]||{}, vt=vault.reduce(function(a,x){return a+x.v},0), ct=r.d.tot+r.j.tot;
+  return '🏆 Domingo, '+wtxt(cur)+' (semana '+cur+' de '+N+')\n'+
+    'Daniel: '+fmt(w.d||0)+' | Júlia: '+fmt(w.j||0)+'\n'+
+    'Placar: Daniel '+r.d.pts+' x '+r.j.pts+' Júlia\n'+
+    'Sequência: Daniel '+r.d.streak+' | Júlia '+r.j.streak+'\n'+
+    'Competição: '+fmt(ct)+' | Cofre do casal: '+fmt(vt)+'\n'+
+    'Total: '+fmt(ct+vt)+(ct>=TARGET?' (meta batida!)':' (faltam '+fmt(TARGET-ct)+' para os R$ 18.200)');
+}
+async function copySummary(){
+  var t=summary(), ta=$('paste');
+  try{await navigator.clipboard.writeText(t);say('Resumo copiado. Cole no grupo do WhatsApp.');ta.style.display='none'}
+  catch(e){ta.value=t;ta.style.display='block';ta.focus();ta.select();say('Segure no texto abaixo, toque em Copiar e cole no grupo.')}
+}
+$('copy').onclick=copySummary;
+$('save').onclick=saveWeek; $('addv').onclick=addVault;
+document.querySelectorAll('.quick').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-q');$(p==='d'?'id':'ij').value=GOAL[p];dirty=true}});
+
+render();
+var stop=[];
+if(firebaseConfig.apiKey==='COLE_AQUI'){$('gmsg').textContent='Falta colar a configuração do Firebase no arquivo.';$('login').disabled=true;return}
+firebase.initializeApp(firebaseConfig);
+var auth=firebase.auth(); db=firebase.firestore();
+$('login').onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(){$('gmsg').textContent='Não deu para entrar. Abra o link no Chrome ou Safari.'})};
+$('logout').onclick=function(){auth.signOut()};
+function show(on){$('app').style.display=on?'block':'none';$('gate').style.display=on?'none':'block'}
+function denied(){auth.signOut();$('gmsg').textContent='Este e-mail não tem acesso, ou a conexão falhou.'}
+auth.onAuthStateChanged(function(u){
+  stop.forEach(function(f){f()});stop=[];weeks={};vault=[];dirty=false;
+  if(!u){show(false);render();return}
+  stop.push(db.collection('weeks').onSnapshot(function(s){$('gmsg').textContent='';show(true);weeks={};s.docs.forEach(function(x){var v=x.data();if(v&&v.n&&(v.p==='d'||v.p==='j')){weeks[v.n]=weeks[v.n]||{};weeks[v.n][v.p]=v.a}});render()},denied));
+  stop.push(db.collection('vault').onSnapshot(function(s){vault=s.docs.map(function(x){return Object.assign({id:x.id},x.data())}).filter(function(x){return x&&x.v});render()},function(){}));
+});
+})();
+</script>
+</body>
+</html>
