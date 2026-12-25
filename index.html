@@ -2,18 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Dinheiro juntado do casal</title>
+<meta name="apple-mobile-web-app-title" content="Invest 2027">
+<meta name="theme-color" content="#0A101C">
+<title>Investimento 2027</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFEFF4;--bg2:#ECE7FF;--card:#FFFFFF;--ink:#3A1D45;--mute:#7A5C80;--line:#F0DDF0;--d:#5566F2;--j:#F0457D;--gold:#E8930C;--track:#F6EAF8;
-font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);color-scheme:light;
+:root{--bg:#0A101C;--card:#111A2B;--ink:#EAF0F8;--mute:#93A1B8;--line:#223049;--d:#5AA9FF;--j:#3DD6A8;--gold:#D9B46A;--track:#1B263B;color-scheme:dark;
+font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0F2E;--bg2:#2A1646;--card:#2A1A45;--ink:#F8ECFF;--mute:#BFA4CC;--line:#42285F;--d:#93A2FF;--j:#FF8FB3;--gold:#FFC15A;--track:#3A2760;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1A0F2E;--bg2:#2A1646;--card:#2A1A45;--ink:#F8ECFF;--mute:#BFA4CC;--line:#42285F;--d:#93A2FF;--j:#FF8FB3;--gold:#FFC15A;--track:#3A2760;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--ink);min-height:100vh}
@@ -68,12 +68,34 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-o
 #app{display:none}
 #gate{text-align:center}
 #gate .save{margin-top:0}
+body{background:radial-gradient(900px 420px at 50% -80px,#17264180,transparent),var(--bg)}
+h1{font-size:28px;text-align:left}.sub{text-align:left;margin-bottom:20px}
+header{border-left:3px solid var(--gold);padding-left:14px;margin-bottom:20px}header .sub{margin:4px 0 0}
+section{border-radius:16px;box-shadow:none}
+.stat,.save,.copy,input,.vrow button{border-radius:10px}
+.save{background:var(--gold);color:#14100A;box-shadow:none;font-weight:800}
+.copy{border-color:var(--line)}
+.goalbar i{background:var(--gold)}
+.pts,.stat b,#vtot{font-variant-numeric:tabular-nums}
+#st{font-size:30px;color:var(--gold)}
+main{padding-bottom:110px}
+.goalbar{display:none}
+.ring{display:block;width:210px;margin:4px auto 10px}
+.ring text{fill:var(--ink);font-family:inherit;text-anchor:middle}
+.ring circle{fill:none;stroke-width:14}
+#arc{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray .6s}
+.chart{width:100%;display:block}
+.chart polyline{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.legend{font-size:13px;color:var(--mute);margin:8px 0 0}
+.off{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:160px;padding:12px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-weight:600}
+nav button[aria-current="true"]{background:var(--track);color:var(--gold)}
 </style>
 </head>
 <body>
 <main>
-  <h1>💜 Dinheiro juntado do casal</h1>
-  <p class="sub">Daniel 💜 Júlia · 2027 · 52 domingos</p>
+  <header><h1>Investimento 2027</h1><p class="sub">Meta de R$ 18.200 em 52 domingos</p></header>
 
   <section id="gate">
     <p class="lead">Entre com a sua conta Google para ver o placar.</p>
@@ -82,6 +104,17 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-o
   </section>
 
   <div id="app">
+  <section>
+    <h2>Meta</h2>
+    <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Progresso da meta"><circle cx="100" cy="100" r="86" stroke="#1B263B"/><circle id="arc" cx="100" cy="100" r="86" stroke-dasharray="0 541" transform="rotate(-90 100 100)"/><text id="pct" x="100" y="106" font-size="38" font-weight="800">0%</text><text x="100" y="130" font-size="13" opacity=".65">da meta</text></svg>
+    <div class="goalbar"><i id="gb"></i></div>
+    <p class="meta" style="margin:8px 0 14px"><span id="gtxt"></span><span id="gleft"></span></p>
+    <div class="stats">
+      <div class="stat"><span>Cofre da competição</span><b id="sc">R$ 0</b></div>
+      <div class="stat"><span>Cofre do casal</span><b id="sv">R$ 0</b></div>
+      <div class="stat wide"><span>Total geral dos dois cofres</span><b id="st">R$ 0</b></div>
+    </div>
+  </section>
   <section aria-live="polite">
     <p class="lead" id="lead">Carregando o placar…</p>
     <div class="row">
@@ -97,7 +130,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-o
   </section>
 
   <section>
-    <h2>📝 Registrar o domingo</h2>
+    <h2>Registrar o domingo</h2>
     <div class="stepper">
       <button class="nav" id="prev" aria-label="Domingo anterior">‹</button>
       <b id="wlabel"></b>
@@ -113,19 +146,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-o
     <p class="msg" id="msg"></p>
   </section>
 
-  <section>
-    <h2>🎯 Rumo aos R$ 18.200</h2>
-    <div class="goalbar"><i id="gb"></i></div>
-    <p class="meta" style="margin:8px 0 14px"><span id="gtxt"></span><span id="gleft"></span></p>
-    <div class="stats">
-      <div class="stat"><span>Cofre da competição</span><b id="sc">R$ 0</b></div>
-      <div class="stat"><span>Cofre do casal</span><b id="sv">R$ 0</b></div>
-      <div class="stat wide"><span>Total geral dos dois cofres</span><b id="st">R$ 0</b></div>
-    </div>
-  </section>
 
   <section>
-    <h2>🐷 Cofre do casal</h2>
+    <h2>Cofre do casal</h2>
     <p class="pts" id="vtot" style="margin:0 0 6px">R$ 0</p>
     <p class="lead" style="color:var(--mute);margin-bottom:12px">Total guardado à parte dos domingos. Não dá pontos.</p>
     <div class="vrow"><input id="iv" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor guardado à parte dos domingos"><button id="addv">Guardar</button></div>
@@ -134,10 +157,20 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-o
   </section>
 
   <section>
-    <h2>📅 Domingos registrados</h2>
+    <h2>Domingos registrados</h2>
     <ul class="list" id="hlist"></ul>
     <p class="empty" id="hempty">Quando vocês salvarem o primeiro domingo, ele aparece aqui.</p>
   </section>
+  <section data-tab="inicio">
+    <h2>Evolução</h2>
+    <svg class="chart" viewBox="0 0 320 150" role="img" aria-label="Guardado em comparação com o ritmo ideal"><polyline id="ideal" stroke="#93A1B8" stroke-dasharray="4 6"/><polyline id="real" stroke="#D9B46A"/><circle id="dot" r="4" fill="#D9B46A"/></svg>
+    <p class="legend">Linha dourada: guardado. Tracejada: ritmo ideal.</p>
+    <div class="stats" style="margin:14px 0 0">
+      <div class="stat"><span>Média por domingo</span><b id="avg">R$ 0</b></div>
+      <div class="stat"><span>Precisa por domingo</span><b id="need">R$ 350</b></div>
+    </div>
+  </section>
+  <nav aria-label="Seções"><button data-go="inicio">Início</button><button data-go="registrar">Registrar</button><button data-go="historico">Histórico</button></nav>
   <button class="copy" id="logout">Sair</button>
   </div>
 </main>
@@ -207,6 +240,22 @@ function render(){
   var w=weeks[cur]||{};
   if(!dirty){$('id').value=w.d!=null?w.d:'';$('ij').value=w.j!=null?w.j:''}
   renderLists();
+  extras(ct);
+}
+
+function extras(ct){
+  var p=Math.min(1,ct/TARGET), ks=Object.keys(weeks).map(Number), last=ks.length?Math.max.apply(null,ks):0, sum=0, pts=['10,140'];
+  $('arc').style.strokeDasharray=(p*540.35)+' 541';
+  $('arc').style.opacity=p?1:0;
+  $('pct').textContent=(p*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+  var acc=[]; for(var i=1;i<=last;i++){var w=weeks[i]||{};sum+=(w.d||0)+(w.j||0);acc.push(sum)}
+  var top=Math.max(TARGET,sum), y=function(v){return 140-v/top*130}, x=function(n){return 10+n/N*300};
+  acc.forEach(function(v,i){pts.push(x(i+1)+','+y(v))});
+  $('real').setAttribute('points',pts.join(' '));
+  $('ideal').setAttribute('points','10,140 310,'+y(TARGET));
+  $('dot').setAttribute('cx',x(last)); $('dot').setAttribute('cy',y(sum));
+  $('avg').textContent=fmt(last?Math.round(sum/last):0);
+  $('need').textContent=fmt(Math.ceil(Math.max(0,TARGET-ct)/Math.max(1,N-last)));
 }
 
 function renderLists(){
@@ -247,7 +296,7 @@ async function saveWeek(){
     if(d!==null)await db.collection('weeks').doc('w'+cur+'_d').set({n:cur,p:'d',a:d});
     if(j!==null)await db.collection('weeks').doc('w'+cur+'_j').set({n:cur,p:'j',a:j});
     dirty=false;render();
-    say('Domingo salvo! 🎉');
+    say('Domingo salvo!');
   }catch(e){say('Não foi possível salvar. Confira a internet e tente de novo.')}
 }
 
@@ -257,7 +306,7 @@ async function addVault(){
   try{
     var item={v:v,t:Date.now()};
     await db.collection('vault').add(item);
-    $('iv').value=''; say('Guardado no cofre do casal! 🐷');
+    $('iv').value=''; say('Guardado no cofre do casal!');
   }catch(e){say('Não foi possível salvar. Confira a internet e tente de novo.')}
 }
 
@@ -272,7 +321,7 @@ $('prev').onclick=function(){cur=Math.max(1,cur-1);dirty=false;say('');render()}
 $('next').onclick=function(){cur=Math.min(N,cur+1);dirty=false;say('');render()};
 function summary(){
   var r=compute(), w=weeks[cur]||{}, vt=vault.reduce(function(a,x){return a+x.v},0), ct=r.d.tot+r.j.tot;
-  return '🏆 Domingo, '+wtxt(cur)+' (semana '+cur+' de '+N+')\n'+
+  return 'Domingo, '+wtxt(cur)+' (semana '+cur+' de '+N+')\n'+
     'Daniel: '+fmt(w.d||0)+' | Júlia: '+fmt(w.j||0)+'\n'+
     'Placar: Daniel '+r.d.pts+' x '+r.j.pts+' Júlia\n'+
     'Sequência: Daniel '+r.d.streak+' | Júlia '+r.j.streak+'\n'+
@@ -288,6 +337,18 @@ $('copy').onclick=copySummary;
 $('save').onclick=saveWeek; $('addv').onclick=addVault;
 document.querySelectorAll('.quick').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-q');$(p==='d'?'id':'ij').value=GOAL[p];dirty=true}});
 
+function go(t){
+  document.querySelectorAll('#app section').forEach(function(e){e.classList.toggle('off',e.getAttribute('data-tab')!==t)});
+  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-go')===t)});
+  $('logout').style.display=t==='historico'?'block':'none';
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'))}});
+document.querySelectorAll('#app section:not([data-tab])').forEach(function(e){
+  var h=e.querySelector('h2'), t=h?h.textContent:'';
+  e.setAttribute('data-tab',/Registrar|Cofre/.test(t)?'registrar':/registrados/.test(t)?'historico':'inicio');
+});
+go('inicio');
 render();
 var stop=[];
 if(firebaseConfig.apiKey==='COLE_AQUI'){$('gmsg').textContent='Falta colar a configuração do Firebase no arquivo.';$('login').disabled=true;return}
